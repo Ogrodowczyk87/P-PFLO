@@ -3,37 +3,37 @@ import { projects } from '../content/projects';
 import { sectionIds } from '../content/sectionIds';
 import {
   fadeUpVariants,
-  gridStaggerVariants,
   revealCardVariants,
 } from '../lib/src/utils/motionVariants';
 
 const ProjectsSection = () => {
   return (
-    <motion.section
+    <section
       id={sectionIds.projects}
       className="py-16 bg-slate-50"
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.12 }}
-      variants={fadeUpVariants}
     >
       <div className="container mx-auto px-2 sm:px-6 md:px-12 lg:px-20">
         <motion.h2
           className="text-4xl font-poppins font-bold text-dark-blue text-center mb-12"
           variants={fadeUpVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 'some' }}
         >
           My Projects
         </motion.h2>
-        <motion.div
+        <div
           className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8 items-stretch"
-          variants={gridStaggerVariants}
         >
+          {/* Reveal cards independently: on mobile the full grid is taller than the viewport. */}
           {projects.map((project) => (
             <motion.div
               key={project.id}
               className="h-full min-w-0 min-h-[620px] bg-white border border-slate-200 shadow-sm rounded-xl overflow-hidden transition-shadow hover:shadow-lg flex flex-col [overflow-wrap:anywhere]"
               variants={revealCardVariants}
-              viewport={{ once: true, amount: 0.2 }}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 'some' }}
             >
               <div className="h-48 bg-slate-50 flex items-center justify-center">
                 {project.image ? <img
@@ -113,9 +113,9 @@ const ProjectsSection = () => {
               </div>
             </motion.div>
           ))}
-        </motion.div>
+        </div>
       </div>
-    </motion.section>
+    </section>
   );
 };
 
