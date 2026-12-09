@@ -227,6 +227,16 @@ body { background: inherit; }
 [data-theme="light"] .home-portrait { background: #e8eff6; }
 [data-theme="light"] .portfolio-theme .profileCard_container { border-color: #99c9c7; }
 .navbar-logo { max-width: 100%; }
+.experience-company-logo {
+  display: block;
+  width: 220px;
+  max-width: 100%;
+  height: auto;
+  box-sizing: border-box;
+  padding: 12px;
+  border-radius: 8px;
+  background: #fff;
+}
 .theme-toggle:hover { background: #14323e; }
 [data-theme="light"] .theme-toggle:hover { background: #e6f5f3; }
 

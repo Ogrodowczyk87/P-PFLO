@@ -50,7 +50,19 @@ const ExperienceSection = () => {
                 </motion.h2>
                 <motion.div style={{ width: '100%', height: 'auto' }} variants={fadeUpVariants}>
                     <Chrono
-                        items={experiences}
+                        items={experiences.map(({ logo, ...experience }) => ({
+                            ...experience,
+                            cardTitle: logo ? (
+                                <span className="flex min-w-0 flex-col items-start gap-3">
+                                    <img
+                                        src={logo}
+                                        alt="A&O Shearman logo"
+                                        className="experience-company-logo"
+                                    />
+                                    <span>{experience.cardTitle}</span>
+                                </span>
+                            ) : experience.cardTitle,
+                        }))}
                         mode="VERTICAL"
                         cardHeight={150}
                         hideControls={true}
