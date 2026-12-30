@@ -8,6 +8,9 @@
   --surface: #112236;
   --edge: #36526b;
   --muted: #bdcce0;
+  --card-hover-border: #4a9aab;
+  --card-hover-shadow: 0 10px 32px #0de4d00d;
+  --card-hover-highlight: #a4fff51a;
   min-height: 100vh;
   /* Clip wide decoration without creating a scroll container or hiding the arrow. */
   overflow-x: clip;
@@ -38,8 +41,8 @@ body { background: inherit; }
   transition: border-color 200ms, box-shadow 200ms;
 }
 .portfolio-theme :is(.rounded-xl, .rounded-2xl).border:hover {
-  border-color: #4a9aab;
-  box-shadow: 0 10px 32px #0de4d00d;
+  border-color: var(--card-hover-border);
+  box-shadow: var(--card-hover-shadow);
 }
 .portfolio-theme h2 { letter-spacing: -0.035em; }
 .portfolio-theme main > section:not(:first-child) h2::after {
@@ -125,6 +128,7 @@ body { background: inherit; }
   -webkit-text-fill-color: transparent;
 }
 .home-portrait-frame {
+  --tilt-base-rotation: 2deg;
   position: relative;
   width: 100%;
   max-width: 440px;
@@ -134,7 +138,6 @@ body { background: inherit; }
   border-radius: 28px;
   background: linear-gradient(140deg, #26e8d033, #112236 55%, #a05aff40);
   box-shadow: -18px 0 65px #00d7c51a, 20px 20px 65px #9554f51a;
-  transform: rotate(2deg);
 }
 .home-portrait {
   display: block;
@@ -177,6 +180,9 @@ body { background: inherit; }
   --surface: #ffffff;
   --edge: #cbd5e1;
   --muted: #475569;
+  --card-hover-border: #14b8a6;
+  --card-hover-shadow: 0 10px 32px #0d94802e;
+  --card-hover-highlight: #14b8a624;
   color: #0f172a;
   background:
     radial-gradient(ellipse at 85% 8%, #a78bfa18, transparent 28%),
@@ -188,13 +194,10 @@ body { background: inherit; }
 [data-theme="light"] .portfolio-theme :is(.bg-blue-50, .bg-blue-100) { background-color: #e6f5f3; }
 [data-theme="light"] .portfolio-theme :is(.text-blue-800, .text-blue-700) { color: #115e59; }
 [data-theme="light"] .portfolio-theme .border-blue-200 { border-color: #99d6cf; }
-[data-theme="light"] .portfolio-theme :is(.rounded-xl, .rounded-2xl).border {
+/* Palette defaults must not override a card's hover state. */
+[data-theme="light"] .portfolio-theme :where(.rounded-xl, .rounded-2xl).border {
   background-image: linear-gradient(125deg, #14b8a604, #8b5cf604);
   box-shadow: 0 8px 28px #0f172a08;
-}
-[data-theme="light"] .portfolio-theme :is(.rounded-xl, .rounded-2xl).border:hover {
-  border-color: #0f766e;
-  box-shadow: 0 10px 32px #0f766e10;
 }
 [data-theme="light"] .portfolio-theme > nav { background: #ffffffed; border-color: #cbd5e1; }
 [data-theme="light"] .portfolio-theme > nav > .absolute { background: #fffffff5; }

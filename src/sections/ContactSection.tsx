@@ -3,6 +3,7 @@ import emailjs from '@emailjs/browser';
 import { motion } from 'framer-motion';
 import rafal from '../assets/rafal.jpg';
 import { sectionIds } from '../content/sectionIds';
+import { TiltCard } from '../components/ui/TiltCard';
 import {
   fadeUpVariants,
   leftColumnVariants,
@@ -99,90 +100,102 @@ const ContactSection = () => {
       <div className="container mx-auto px-4">
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-8 items-stretch">
           <motion.div
-            className="bg-white border border-slate-200 shadow-sm rounded-xl overflow-hidden p-8 transition-shadow hover:shadow-lg"
+            className="h-full min-w-0"
             variants={leftColumnVariants}
           >
-            <div className="flex flex-col items-center text-center">
-              <img
-                src={rafal}
-                alt="Profile"
-                className="w-32 h-32 rounded-full mb-6 md:w-40 md:h-40 xl:w-48 xl:h-48 mt-6 ring-4 ring-white shadow-md"
-              />
-              <h3 className="text-3xl md:text-4xl font-poppins font-bold text-dark-blue">
-                Rafal Ogrodowczyk
-              </h3>
-              <p className="text-slate-700 text-lg md:text-xl mt-4 max-w-md">
-                Feel free to reach out to me for collaboration or inquiries.
-              </p>
-              <div className="mt-6 w-16 h-1 rounded-full bg-accent-yellow"></div>
-            </div>
+            <TiltCard
+              className="h-full"
+              surfaceClassName="bg-white border border-slate-200 shadow-sm rounded-xl overflow-hidden p-8"
+              maxTilt={3}
+            >
+              <div className="flex flex-col items-center text-center">
+                <img
+                  src={rafal}
+                  alt="Profile"
+                  className="w-32 h-32 rounded-full mb-6 md:w-40 md:h-40 xl:w-48 xl:h-48 mt-6 ring-4 ring-white shadow-md"
+                />
+                <h3 className="text-3xl md:text-4xl font-poppins font-bold text-dark-blue">
+                  Rafal Ogrodowczyk
+                </h3>
+                <p className="text-slate-700 text-lg md:text-xl mt-4 max-w-md">
+                  Feel free to reach out to me for collaboration or inquiries.
+                </p>
+                <div className="mt-6 w-16 h-1 rounded-full bg-accent-yellow"></div>
+              </div>
+            </TiltCard>
           </motion.div>
 
           <motion.div
-            className="bg-white border border-slate-200 shadow-sm rounded-xl overflow-hidden p-8 transition-shadow hover:shadow-lg"
+            className="h-full min-w-0"
             variants={rightColumnVariants}
           >
-            <h3 className="text-2xl font-poppins font-bold text-center text-dark-blue mb-6">
-              Contact Me
-            </h3>
-            {status.submitted && (
-              <div className={`p-4 rounded-lg mb-4 ${status.message.includes('successfully') ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>
-                {status.message}
-              </div>
-            )}
-            <form onSubmit={sendEmail} className="space-y-5">
-              <div>
-                <label htmlFor="user_name" className="block text-dark-blue font-medium mb-2">
-                  Name
-                </label>
-                <input
-                  type="text"
-                  name="user_name"
-                  id="user_name"
-                  value={formData.user_name}
-                  onChange={(e) => setFormData((prev) => ({ ...prev, user_name: e.target.value }))}
-                  className="w-full border border-light-gray rounded-lg p-3 bg-slate-50 focus:outline-none focus:border-accent-yellow focus:ring-2 focus:ring-accent-yellow"
-                  placeholder="Your Name"
-                  required
-                />
-              </div>
-              <div>
-                <label htmlFor="user_email" className="block text-dark-blue font-medium mb-2">
-                  Email
-                </label>
-                <input
-                  type="email"
-                  name="user_email"
-                  id="user_email"
-                  value={formData.user_email}
-                  onChange={(e) => setFormData((prev) => ({ ...prev, user_email: e.target.value }))}
-                  className="w-full border border-light-gray rounded-lg p-3 bg-slate-50 focus:outline-none focus:border-accent-yellow focus:ring-2 focus:ring-accent-yellow"
-                  placeholder="Your Email"
-                  required
-                />
-              </div>
-              <div>
-                <label htmlFor="message" className="block text-dark-blue font-medium mb-2">
-                  Message
-                </label>
-                <textarea
-                  id="message"
-                  name="message"
-                  value={formData.message}
-                  onChange={(e) => setFormData((prev) => ({ ...prev, message: e.target.value }))}
-                  className="w-full border border-light-gray rounded-lg p-3 bg-slate-50 focus:outline-none focus:border-accent-yellow focus:ring-2 focus:ring-accent-yellow"
-                  placeholder="Your Message"
-                  rows={4}
-                  required
-                ></textarea>
-              </div>
-              <button
-                type="submit"
-                className="w-full bg-dark-blue text-white font-medium py-3 rounded-lg hover:bg-accent-yellow transition-colors"
-              >
-                Send Message
-              </button>
-            </form>
+            <TiltCard
+              className="h-full"
+              surfaceClassName="bg-white border border-slate-200 shadow-sm rounded-xl overflow-hidden p-8"
+              maxTilt={3}
+            >
+              <h3 className="text-2xl font-poppins font-bold text-center text-dark-blue mb-6">
+                Contact Me
+              </h3>
+              {status.submitted && (
+                <div className={`p-4 rounded-lg mb-4 ${status.message.includes('successfully') ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>
+                  {status.message}
+                </div>
+              )}
+              <form onSubmit={sendEmail} className="space-y-5">
+                <div>
+                  <label htmlFor="user_name" className="block text-dark-blue font-medium mb-2">
+                    Name
+                  </label>
+                  <input
+                    type="text"
+                    name="user_name"
+                    id="user_name"
+                    value={formData.user_name}
+                    onChange={(e) => setFormData((prev) => ({ ...prev, user_name: e.target.value }))}
+                    className="w-full border border-light-gray rounded-lg p-3 bg-slate-50 focus:outline-none focus:border-accent-yellow focus:ring-2 focus:ring-accent-yellow"
+                    placeholder="Your Name"
+                    required
+                  />
+                </div>
+                <div>
+                  <label htmlFor="user_email" className="block text-dark-blue font-medium mb-2">
+                    Email
+                  </label>
+                  <input
+                    type="email"
+                    name="user_email"
+                    id="user_email"
+                    value={formData.user_email}
+                    onChange={(e) => setFormData((prev) => ({ ...prev, user_email: e.target.value }))}
+                    className="w-full border border-light-gray rounded-lg p-3 bg-slate-50 focus:outline-none focus:border-accent-yellow focus:ring-2 focus:ring-accent-yellow"
+                    placeholder="Your Email"
+                    required
+                  />
+                </div>
+                <div>
+                  <label htmlFor="message" className="block text-dark-blue font-medium mb-2">
+                    Message
+                  </label>
+                  <textarea
+                    id="message"
+                    name="message"
+                    value={formData.message}
+                    onChange={(e) => setFormData((prev) => ({ ...prev, message: e.target.value }))}
+                    className="w-full border border-light-gray rounded-lg p-3 bg-slate-50 focus:outline-none focus:border-accent-yellow focus:ring-2 focus:ring-accent-yellow"
+                    placeholder="Your Message"
+                    rows={4}
+                    required
+                  ></textarea>
+                </div>
+                <button
+                  type="submit"
+                  className="w-full bg-dark-blue text-white font-medium py-3 rounded-lg hover:bg-accent-yellow transition-colors"
+                >
+                  Send Message
+                </button>
+              </form>
+            </TiltCard>
           </motion.div>
         </div>
       </div>

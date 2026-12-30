@@ -1,0 +1,41 @@
+.tilt-card {
+  perspective: 1200px;
+}
+
+.tilt-card__surface {
+  position: relative;
+  height: 100%;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .portfolio-theme .tilt-card > div.tilt-card__surface {
+    transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg))
+      rotateZ(var(--tilt-base-rotation, 0deg));
+    transition: transform 220ms ease-out, border-color 200ms, box-shadow 200ms;
+  }
+
+  .tilt-card__surface::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+      circle at var(--light-x, 50%) var(--light-y, 50%),
+      var(--card-hover-highlight, #a4fff51a),
+      transparent 58%
+    );
+    transition: opacity 220ms;
+  }
+
+  .tilt-card:hover > .tilt-card__surface::after {
+    opacity: 1;
+  }
+
+  /* Keep links and controls steady while navigating with a keyboard. */
+  .portfolio-theme .tilt-card:focus-within > .tilt-card__surface {
+    transform: none;
+  }
+}

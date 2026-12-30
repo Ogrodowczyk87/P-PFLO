@@ -5,6 +5,8 @@ import { InstagramIcon } from '../components/icons/InstagramIcon';
 import { LinkedInIcon } from '../components/icons/LinkedInIcon';
 import { GithubIcon } from '../components/icons/GithubIcon';
 import { MailsIcon } from '../components/icons/MailsIcon';
+import { HeroScene } from '../components/HeroScene';
+import { TiltCard } from '../components/ui/TiltCard';
 import { sectionIds } from '../content/sectionIds';
 import {
   cardVariants,
@@ -46,15 +48,22 @@ useEffect(() => {
             className="w-full md:w-1/2"
             variants={cardVariants}
           >
-            <div className="home-portrait-frame">
-              <img
-                src={rafal}
-                alt="Rafal Ogrodowczyk"
-                width={1254}
-                height={1254}
-                fetchPriority="high"
-                className="home-portrait"
-              />
+            <div className="home-visual">
+              <HeroScene />
+              <TiltCard
+                className="home-portrait-stage"
+                surfaceClassName="home-portrait-frame"
+                maxTilt={7}
+              >
+                <img
+                  src={rafal}
+                  alt="Rafal Ogrodowczyk"
+                  width={1254}
+                  height={1254}
+                  fetchPriority="high"
+                  className="home-portrait"
+                />
+              </TiltCard>
             </div>
           </motion.div>
 
