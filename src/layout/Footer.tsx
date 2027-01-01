@@ -8,7 +8,7 @@ const Footer = () => {
       <div className="container mx-auto px-4">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <section aria-labelledby="footer-about">
-            <h2 id="footer-about" className="text-2xl font-poppins font-bold mb-4 text-white">
+            <h2 id="footer-about" className="text-2xl font-plex-mono font-bold mb-4 text-white">
               About Me
             </h2>
             <p className="text-slate-300 mb-4">
@@ -18,7 +18,7 @@ const Footer = () => {
             </p>
           </section>
           <nav aria-label="Footer quick links">
-            <h2 className="text-2xl font-poppins font-bold mb-4 text-white">
+            <h2 className="text-2xl font-plex-mono font-bold mb-4 text-white">
               Quick Links
             </h2>
             <ul className="space-y-2">
@@ -57,7 +57,7 @@ const Footer = () => {
             </ul>
           </nav>
           <section aria-labelledby="footer-contact">
-            <h2 id="footer-contact" className="text-2xl font-poppins font-bold mb-4 text-white">
+            <h2 id="footer-contact" className="text-2xl font-plex-mono font-bold mb-4 text-white">
               Contact
             </h2>
             <p className="text-slate-300 mb-2">Belfast, Northern Ireland</p>

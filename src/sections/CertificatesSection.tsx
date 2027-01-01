@@ -10,7 +10,7 @@ const CertificatesSection = () => {
   return (
     <section id={sectionIds.certificates} className="py-20 bg-white">
       <div className="container mx-auto px-6 md:px-12 lg:px-20">
-        <h2 className="text-5xl font-extrabold text-center text-dark-blue mb-16 font-poppins">
+        <h2 className="text-5xl font-extrabold text-center text-dark-blue mb-16 font-plex-mono">
           Certificates
         </h2>
         <ul className="grid gap-10 md:grid-cols-2 items-stretch">
@@ -24,7 +24,7 @@ const CertificatesSection = () => {
                 surfaceClassName="min-h-[320px] bg-white rounded-2xl border border-slate-200 shadow-sm p-8 flex flex-col justify-between overflow-hidden"
                 maxTilt={3}
               >
-                <div className={cert.image ? 'pr-24' : ''}>
+                <div>
                   {cert.image && (
                     <img
                       src={cert.image}
@@ -33,7 +33,7 @@ const CertificatesSection = () => {
                       className="pointer-events-none absolute top-3 right-3 w-20 h-20 object-contain opacity-90"
                     />
                   )}
-                  <h3 className="text-2xl font-semibold text-dark-blue mb-3">{cert.title}</h3>
+                  <h3 className={`text-lg sm:text-2xl font-semibold text-dark-blue mb-3 ${cert.image ? 'pr-16 sm:pr-24' : ''}`}>{cert.title}</h3>
                   <p className="text-slate-700 mb-1">
                     <span className="font-medium">Issued by:</span> {cert.issuer}
                   </p>

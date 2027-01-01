@@ -10,8 +10,8 @@ export function HeroScene() {
       <div className="hero-scene__orbit hero-scene__orbit--inner" />
       <div className="hero-scene__grid" />
 
-      {['teal', 'violet'].map((color) => (
-        <div key={color} className={`hero-scene__cube hero-scene__cube--${color}`}>
+      {['primary', 'secondary'].map((accent) => (
+        <div key={accent} className={`hero-scene__cube hero-scene__cube--${accent}`}>
           {faces.map((face) => (
             <span key={face} className={`hero-scene__face hero-scene__face--${face}`} />
           ))}

@@ -10,7 +10,7 @@ const ProjectsSection = () => {
     >
       <div className="container mx-auto px-2 sm:px-6 md:px-12 lg:px-20">
         <h2
-          className="text-4xl font-poppins font-bold text-dark-blue text-center mb-12"
+          className="text-4xl font-plex-mono font-bold text-dark-blue text-center mb-12"
         >
           My Projects
         </h2>

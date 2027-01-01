@@ -24,7 +24,7 @@
     opacity: 0;
     background: radial-gradient(
       circle at var(--light-x, 50%) var(--light-y, 50%),
-      var(--card-hover-highlight, #a4fff51a),
+      var(--card-hover-highlight, #e5ba4124),
       transparent 58%
     );
     transition: opacity 220ms;

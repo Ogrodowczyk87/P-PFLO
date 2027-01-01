@@ -64,7 +64,7 @@ const ExperienceSection = () => {
         >
             <div className="container mx-auto px-4">
                 <motion.h2
-                    className="text-4xl font-poppins font-bold text-dark-blue text-center mb-12"
+                    className="text-4xl font-plex-mono font-bold text-dark-blue text-center mb-12"
                     variants={fadeUpVariants}
                 >
                     My Experiences
@@ -78,6 +78,7 @@ const ExperienceSection = () => {
                         }}
                         mode="VERTICAL"
                         cardHeight={150}
+                        fontSizes={{ title: '1rem' }}
                         hideControls={true}
                         disableNavOnKey
                         disableToolbar

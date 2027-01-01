@@ -24,7 +24,7 @@ const SkillsSection = () => {
       variants={fadeUpVariants}
     >
       <motion.h2
-        className="text-4xl md:text-5xl font-poppins font-bold text-dark-blue text-center mb-4"
+        className="text-4xl md:text-5xl font-plex-mono font-bold text-dark-blue text-center mb-4"
         variants={fadeUpVariants}
       >
         My Skills

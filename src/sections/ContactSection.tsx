@@ -114,7 +114,7 @@ const ContactSection = () => {
                   alt="Profile"
                   className="w-32 h-32 rounded-full mb-6 md:w-40 md:h-40 xl:w-48 xl:h-48 mt-6 ring-4 ring-white shadow-md"
                 />
-                <h3 className="text-3xl md:text-4xl font-poppins font-bold text-dark-blue">
+                <h3 className="text-3xl md:text-4xl font-plex-mono font-bold text-dark-blue">
                   Rafal Ogrodowczyk
                 </h3>
                 <p className="text-slate-700 text-lg md:text-xl mt-4 max-w-md">
@@ -134,7 +134,7 @@ const ContactSection = () => {
               surfaceClassName="bg-white border border-slate-200 shadow-sm rounded-xl overflow-hidden p-8"
               maxTilt={3}
             >
-              <h3 className="text-2xl font-poppins font-bold text-center text-dark-blue mb-6">
+              <h3 className="text-2xl font-plex-mono font-bold text-center text-dark-blue mb-6">
                 Contact Me
               </h3>
               {status.submitted && (

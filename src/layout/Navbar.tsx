@@ -39,7 +39,7 @@ export const Navbar = () => {
                 </div>
 
                 <div className='hidden xl:block ml-auto'>
-                    <ul className="flex text-base gap-1 font-poppins">
+                    <ul className="flex text-base gap-1 font-plex-mono">
                         {navigationItems.map((item) => (
                             <li key={item.id}>
                                 <a
@@ -70,7 +70,7 @@ export const Navbar = () => {
                         aria-label="Toggle mobile menu"
                         className="p-2 rounded-lg hover:bg-slate-100 transition-colors duration-300"
                     >
-                        {isMobileMenuOpen ? <MdClose className='text-4xl text-slate-700 hover:text-accent-yellow transition-colors' /> : <MdMenu className='text-4xl text-slate-700 hover:text-accent-yellow transition-colors' />}
+                        {isMobileMenuOpen ? <MdClose className='text-[36px] text-slate-700 hover:text-accent-yellow transition-colors' /> : <MdMenu className='text-[36px] text-slate-700 hover:text-accent-yellow transition-colors' />}
                     </button>
                 </div>
             </div>
@@ -78,7 +78,7 @@ export const Navbar = () => {
             {/* Mobile menu */}
             {isMobileMenuOpen && (
                 <div className="xl:hidden bg-white/95 backdrop-blur-sm shadow-sm absolute top-[88px] left-0 w-full z-40 border-t border-slate-200">
-                    <ul className="flex flex-col text-xl gap-4 font-poppins p-4">
+                    <ul className="flex flex-col text-xl gap-4 font-plex-mono p-4">
                         {navigationItems.map((item) => (
                             <li key={item.id}>
                                 <a
