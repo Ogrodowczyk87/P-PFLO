@@ -12,9 +12,9 @@ const Footer = () => {
               About Me
             </h2>
             <p className="text-slate-300 mb-4">
-              Junior Software Engineer focused on React, TypeScript and AWS,
-              building production-oriented frontend and cloud-connected
-              applications.
+              I work in accounts payable, processing invoices. Technology, process
+              improvement and automation are my interests and areas I want to
+              develop further.
             </p>
           </section>
           <nav aria-label="Footer quick links">

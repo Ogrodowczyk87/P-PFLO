@@ -15,26 +15,8 @@ import {
   socialVariants,
   arrowVariants,
 } from '../lib/src/utils/motionVariants';
-import { useEffect, useState } from 'react';
 
 const HomeSection = () => {
-const roleText = 'Junior Software Engineer | React, TypeScript & AWS';
-const [typedText, setTypedText] = useState('');
-
-useEffect(() => {
-  let currentIndex = 0;
-
-    const typingInterval = window.setInterval(() => {
-      if (currentIndex < roleText.length) {
-        setTypedText(roleText.slice(0, currentIndex + 1))
-        currentIndex += 1
-      } else {
-        window.clearInterval(typingInterval)
-      }
-    }, 70)
-    return () => window.clearInterval(typingInterval)
-}, [])
-
   return (
     <motion.section
       id={sectionIds.home}
@@ -78,44 +60,37 @@ useEffect(() => {
               Open to collaboration • Belfast, Northern Ireland
             </motion.div>
 
-          <motion.h1
-  className="text-4xl md:text-5xl font-plex-mono font-bold text-dark-blue mb-4"
-  variants={itemVariants}
->
-  <span className="block">Rafal Ogrodowczyk |</span>
-  <span className="block min-h-[1.2em] text-accent-yellow">
-    {typedText}
-  </span>
-</motion.h1>
+            <motion.h1
+              className="text-4xl md:text-5xl font-plex-mono font-bold text-dark-blue mb-4"
+              variants={itemVariants}
+            >
+              <span className="block">Rafal Ogrodowczyk</span>
+            </motion.h1>
+
+            <motion.p
+              className="home-role-heading text-base md:text-xl font-plex-mono font-semibold text-accent-yellow mb-6"
+              variants={itemVariants}
+            >
+              Accounts Payable | Interested in Technology &amp; Automation
+            </motion.p>
 
             <motion.div
               className="text-base md:text-lg font-plex-mono text-slate-700 leading-8 space-y-4 max-w-2xl mx-auto md:mx-0"
               variants={itemVariants}
             >
               <motion.p variants={itemVariants}>
-                <span className="text-3xl leading-none align-top">J</span>unior
-                Software Engineer focused on frontend development with React,
-                TypeScript and JavaScript, supported by practical AWS and cloud
-                deployment experience.
+                I currently work in accounts payable, processing invoices.
               </motion.p>
 
               <motion.p variants={itemVariants}>
-                I build and deploy applications using modern frontend technologies and
-                AWS services such as EC2, S3, IAM, CloudFront and RDS. I&apos;m also
-                familiar with CI/CD workflows using GitHub Actions and comfortable
-                working in Linux environments.
+                Outside work, I&apos;m developing my technical skills through
+                independent projects involving AWS, Python and web technologies.
               </motion.p>
 
               <motion.p variants={itemVariants}>
-                Currently developing my cloud skills through the Amazon Career Choice
-                Cloud Support Specialist programme, with a focus on cloud architecture
-                and infrastructure fundamentals.
-              </motion.p>
-
-              <motion.p variants={itemVariants}>
-                I&apos;m looking for Junior Software Engineer or Frontend Developer roles
-                where I can combine React, TypeScript and AWS to build clean, reliable
-                and production-ready applications.
+                I&apos;m interested in process improvement and workflow automation.
+                My goal is to learn how technology could help reduce manual tasks
+                and support everyday business processes.
               </motion.p>
             </motion.div>
 

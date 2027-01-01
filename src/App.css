@@ -243,6 +243,10 @@ body { background: inherit; }
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
+.home-role-heading {
+  line-height: 1.6;
+  text-wrap: balance;
+}
 .home-portrait-frame {
   --tilt-base-rotation: 2deg;
   position: relative;
